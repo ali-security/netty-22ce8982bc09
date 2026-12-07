@@ -71,6 +71,8 @@ import org.hamcrest.Matchers;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.OS;
+import org.junit.jupiter.api.condition.DisabledOnOs;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -3308,6 +3310,8 @@ public class DnsNameResolverTest {
     @ParameterizedTest
     @EnumSource(DnsNameResolverChannelStrategy.class)
     @Timeout(value = 5000, unit = TimeUnit.MILLISECONDS)
+    @DisabledOnOs(value = OS.WINDOWS,
+            disabledReason = "TestDnsServer and ServerSocket cannot share a localhost port on the windows-latest runner")
     public void testTruncatedWithTcpFallback(DnsNameResolverChannelStrategy strategy) throws IOException {
         testTruncated0(strategy, true, false);
     }
